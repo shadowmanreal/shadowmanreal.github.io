@@ -1,6 +1,7 @@
 :root {
     --main-bg-color: #363835;
     --outline-bg-color: #4e514c;
+    --bright-bg-color: #7a8078;
 }
 
 body {
@@ -90,6 +91,23 @@ p {
     box-shadow: 5px 5px 10px #191517;
     transition: opacity 0.5s ease-in transform 0.5s ease-in;
     overflow-wrap: break-word;
+}
+
+.back-button {
+    color: antiquewhite;
+    background-color: var(--outline-bg-color);
+    border: none;
+    font-size: 15px;
+    padding: 5px;
+    border-radius: 12px;
+    width: 80px;
+    transition: filter 0.2s ease-in;
+    user-select: none;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    filter: brightness(1.2);
 }
 
 .feature-list {
@@ -229,7 +247,7 @@ p {
     background: var(--main-bg-color);
     box-shadow: 5px 5px 10px #19151768;
     z-index: 1000;
-    color: #7a8078;
+    color: var(--bright-bg-color);
     align-content: center;
     font-weight: bold;
 }

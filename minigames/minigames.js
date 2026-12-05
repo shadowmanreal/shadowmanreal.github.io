@@ -112,7 +112,16 @@ function loadPage() {
       if (button.getAttribute("mg") === curMinigame) {
         button.classList.add('active');
 
-        mgInfo.innerHTML = `<div class="mg-name">${item.name}</div>`
+        mgInfo.innerHTML = `<button class="back-button" id="back-button">« Назад</button></div><div class="mg-name">${item.name}</div>`
+        
+        
+        document.getElementById("back-button").addEventListener('click', () => {
+          const url = new URL(window.location.href);
+          url.searchParams.delete("minigame");
+          window.history.pushState({}, '', url);
+
+          loadPage();
+        });
 
         const featureList = document.createElement("div");
         featureList.classList.add("feature-list");
@@ -222,6 +231,8 @@ function loadPage() {
 
     mgInfo.innerHTML = `
       <div class="mg-name">Мини-игры</div>
+      <div class="mg-desc-block">Запуск игры</div>
+      <p>Для игры требуется версия игры <strong><ins>26.3</ins></strong></p>
       <div class="mg-desc-block">Об играх</div>
       <p>Добро пожаловать! На данной странице Вы сможете узнать подробнее о сборнике мини-игр от ShadowMan. Сборник мини-игр включает в себя коллекцию из ${mgCount} соревновательных мини-игр на ограниченной территории площадью 33x33 блока. Каждая из игр разделена на раунды, которые заканчиваются объявлением победителей. По завершении всех раундов объявляется общие результаты о победах.</p>
       <div class="mg-desc-block">Система уровней</div>
