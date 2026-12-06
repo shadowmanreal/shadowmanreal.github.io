@@ -46,11 +46,9 @@ function showSlide(index) {
   const minigame = getCurrentMinigame();
   const ss = mgConfig["entries"].find(item => item.id === minigame).screenshots;
 
-  console.log(1,currentScreenshot);
   if (index >= ss.length) index = 0;
   if (index < 0) index = ss.length - 1;
 
-  console.log(2,currentScreenshot);
   currentScreenshot = index;
   isAnimating = true;
   const id = ss[currentScreenshot];
@@ -58,7 +56,6 @@ function showSlide(index) {
   const box = document.getElementById("screenshot-box");
   const nextImg = box.querySelector(".screenshot.next");
 
-  console.log(currentScreenshot, minigame, id);
   nextImg.src = `minigame_data/${minigame}/screenshots/${id}`;
   nextImg.onload = () => {
     nextImg.classList.add("visible");
@@ -72,7 +69,6 @@ function showSlide(index) {
 }
 
 function nextSlide() {
-  console.log(currentScreenshot);
   currentScreenshot += 1;
   showSlide(currentScreenshot);
 }
