@@ -46,9 +46,11 @@ function showSlide(index) {
   const minigame = getCurrentMinigame();
   const ss = mgConfig["entries"].find(item => item.id === minigame).screenshots;
 
+  console.log(1,currentScreenshot);
   if (index >= ss.length) index = 0;
   if (index < 0) index = ss.length - 1;
 
+  console.log(2,currentScreenshot);
   currentScreenshot = index;
   isAnimating = true;
   const id = ss[currentScreenshot];
@@ -56,20 +58,23 @@ function showSlide(index) {
   const box = document.getElementById("screenshot-box");
   const nextImg = box.querySelector(".screenshot.next");
 
+  console.log(currentScreenshot, minigame, id);
   nextImg.src = `minigame_data/${minigame}/screenshots/${id}`;
   nextImg.onload = () => {
     nextImg.classList.add("visible");
 
     setTimeout(() => {
-      loadScreenshot(minigame, id);
       nextImg.classList.remove("visible");
       isAnimating = false;
+      loadScreenshot(minigame, id);
     }, 2000);
   };
 }
 
 function nextSlide() {
-  showSlide(currentScreenshot + 1);
+  console.log(currentScreenshot);
+  currentScreenshot += 1;
+  showSlide(currentScreenshot);
 }
 
 function startSlideshow() {
@@ -78,7 +83,6 @@ function startSlideshow() {
 }
 
 function stopSlideshow() {
-  currentScreenshot = 0;
   clearInterval(timerId);
 }
 
@@ -100,6 +104,7 @@ function loadScreenshot(minigame, id) {
 
 
 function loadPage() {
+  currentScreenshot = 0;
   const curMinigame = getCurrentMinigame();
 
   const mgList = mgConfig["entries"];

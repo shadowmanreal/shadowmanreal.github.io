@@ -65,7 +65,7 @@ p {
     flex-direction: column;
     gap: 2px;
     background-color: var(--main-bg-color);
-    max-width: 220px;
+    max-width: 260px;
     padding: 6px;
     border-radius: 12px;
     border: 2px solid var(--outline-bg-color);
@@ -84,7 +84,7 @@ p {
     background-color: var(--main-bg-color);
     padding: 20px;
     border-radius: 12px;
-    margin-left: 260px;
+    margin-left: 280px;
     border: 2px solid var(--outline-bg-color);
     display: flex;
     justify-self: end;
@@ -101,12 +101,13 @@ p {
     padding: 5px;
     border-radius: 12px;
     width: 80px;
-    transition: filter 0.2s ease-in;
+    transition: filter 0.2s ease-in transform 0.5s ease-in;
     user-select: none;
     cursor: pointer;
 }
 
 .back-button:hover {
+    transform: scale(102%);
     filter: brightness(1.2);
 }
 
@@ -192,12 +193,15 @@ p {
 }
 
 .mg-list-item {
+    font-family: Trebuchet MS;
     display: flex;
     align-items: center;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: bold;
     color: rgb(181, 192, 201);
-    width: 220px;
+    margin-left: 10px;
+    margin-right: 10px;
+    max-width: 240px;
     border-radius: 6px;
     background: transparent;
     transition: background-color 0.3s ease, transform 0.2s ease;
