@@ -33,6 +33,8 @@
     height: 128px;
     vertical-align: middle;
     image-rendering: pixelated;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
 .game-item p {
