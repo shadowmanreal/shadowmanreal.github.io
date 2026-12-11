@@ -3,9 +3,46 @@
 <html>
   <head>
     <meta charset="utf-8" />
-    <title>Title</title>
+    <title>Игры от ShadowMan</title>
+    <link rel="stylesheet" href="css/design.css">
+    <link rel="stylesheet" href="/css/main_page.css">
+    <meta name="theme-color" content="#ce89ef">
+    <meta property="og:title" content="Игры от ShadowMan">
+    <meta property="og:description" content="На данной странице вы сможете узнать подробности о всех играх от ShadowMan.">
+    <meta property="og:url" content="https://shadowmanreal.github.io/minigames/">
+    <meta property="og:image" content="https://shadowmanreal.github.io/minigames/preview_image.png">
+    <meta name="twitter:card" content="summary">
+    <meta property="og:type" content="website"/>
+    <link rel="icon" href="/page_icon.png" type="image/png">
   </head>
   <body>
-    <a href="./minigames/">На страницу мини-игр</a>
+    <div id="header-placeholder"></div>
+    <script src="/load_header.js"></script>
+
+    <div class="mg-body" style="max-width: 50%;">
+      <div class="mg-desc" style="gap: 20px;">
+        <a class="game-item cool-ui clickable-game" href="/minigames/">
+          <img src="/minigames/preview_image.png" alt="">
+          <div>
+            <h1>Сборник мини-игр</h1>
+            <p>Сборник мини-игр включает в себя коллекцию из множества соревновательных мини-игр на маленькой карте. Присутствует множество способов настроить игры под свой вкус.</p>
+          </div>
+        </a>
+        <a class="game-item cool-ui clickable-game" href="/eftm/">
+          <img src="/eftm/preview_image.png" alt="">
+          <div>
+            <h1>Побег от маньяка</h1>
+            <p>Игра, где мирные игроки пытаются сбежать от маньяка. Присутствует настройки и большая вариативность прохождений.</p>
+          </div>
+        </a>
+        <div class="game-item cool-ui unclickable-game">
+          <img src="no_game.png" alt="">
+          <div>
+            <h1>???</h1>
+            <p>Возможно появление новых игр. Не упустите!</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

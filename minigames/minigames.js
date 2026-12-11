@@ -1,4 +1,5 @@
 let mgConfig = null;
+let path = "/minigames";
 
 let currentScreenshot = 0
 let slideInterval = 8000;
@@ -56,7 +57,7 @@ function showSlide(index) {
   const box = document.getElementById("screenshot-box");
   const nextImg = box.querySelector(".screenshot.next");
 
-  nextImg.src = `minigame_data/${minigame}/screenshots/${id}`;
+  nextImg.src = `${path}/minigame_data/${minigame}/screenshots/${id}`;
   nextImg.onload = () => {
     nextImg.classList.add("visible");
 
@@ -86,7 +87,7 @@ function loadScreenshot(minigame, id) {
   stopSlideshow();
 
   const screenshot = document.getElementById("screenshot");
-  screenshot.src = `minigame_data/${minigame}/screenshots/${id}`;
+  screenshot.src = `${path}/minigame_data/${minigame}/screenshots/${id}`;
 
   const ss = mgConfig["entries"].find(item => item.id === minigame).screenshots;
 
@@ -113,7 +114,7 @@ function loadPage() {
       if (button.getAttribute("mg") === curMinigame) {
         button.classList.add('active');
 
-        mgInfo.innerHTML = `<button class="back-button" id="back-button">« Назад</button></div><div class="mg-name">${item.name}</div>`
+        mgInfo.innerHTML = `<button class="back-button" id="back-button">« Назад</button></div><h1>${item.name}</h1>`
         
         
         document.getElementById("back-button").addEventListener('click', () => {
@@ -130,8 +131,7 @@ function loadPage() {
         featureList.style.setProperty("--active_color", item.active_color);
         featureList.style.setProperty("--mixed_color", mixColors(item.active_color, item.inactive_color));
 
-        const mgDescBlock = document.createElement("div");
-        mgDescBlock.classList.add("mg-desc-block");
+        const mgDescBlock = document.createElement("h2");
         mgDescBlock.textContent = "Что за игра?";
 
         const description = document.createElement("p");
@@ -159,7 +159,7 @@ function loadPage() {
             const screenshot = document.createElement("img");
             screenshot.className = "screenshot-mini";
             
-            screenshot.src = `minigame_data/${curMinigame}/screenshots/${ss}`;
+            screenshot.src = `${path}/minigame_data/${curMinigame}/screenshots/${ss}`;
             screenshot.setAttribute("screenshot-name", ss)
             screenshot.setAttribute("index", currentIndex)
             screenshotList.append(screenshot);
@@ -231,14 +231,14 @@ function loadPage() {
     });
 
     mgInfo.innerHTML = `
-      <div class="mg-name">Мини-игры</div>
-      <div class="mg-desc-block">Запуск игры</div>
+      <h1>Мини-игры</h1>
+      <h2>Запуск игры</h2>
       <p>Для игры требуется версия игры <strong><ins>26.3</ins></strong></p>
-      <div class="mg-desc-block">Об играх</div>
+      <h2>Об играх</h2>
       <p>Добро пожаловать! На данной странице Вы сможете узнать подробнее о сборнике мини-игр от ShadowMan. Сборник мини-игр включает в себя коллекцию из ${mgCount} соревновательных мини-игр на ограниченной территории площадью 33x33 блока. Каждая из игр разделена на раунды, которые заканчиваются объявлением победителей. По завершении всех раундов объявляется общие результаты о победах.</p>
-      <div class="mg-desc-block">Система уровней</div>
+      <h2>Система уровней</h2>
       <p>На сервере присутствует система уровней - за различные действия, победы, а также выполнение достижений игроки получают очки. Собрав достаточно очков, игроки повышают свой уровень.</p>
-      <div class="mg-desc-block">О лобби</div>
+      <h2>О лобби</h2>
       <p>Лобби сервера предоставляет игрокам самостоятельно настраивать любую из игр. Настройке поддаётся широкий набор параметров, таких как, например, число раундов в игре, включение командного режима, изменение параметров карт, фильтрация карт и мини-игр и много чего ещё. В лобби присутствует комната кастомизации, в которой игроки за полученный уровень могут приобретать различные персональные декоративные изменения.</p>
     `
   }
@@ -248,7 +248,7 @@ async function loadConfig() {
   const listContainer = document.getElementById("mg-list");
 
   try {
-    const response = await fetch("minigame_data/minigames.json");
+    const response = await fetch(`${path}/minigame_data/minigames.json`);
     
     if (!response.ok) {
       throw new Error(`Ошибка загрузки: ${response.status}`);
@@ -262,7 +262,7 @@ async function loadConfig() {
       button.className = "mg-list-item";
       button.textContent = item.name;
       
-      button.style.setProperty("--icon", `url("minigame_data/${item.id}/icon.png")`);
+      button.style.setProperty("--icon", `url("${path}/minigame_data/${item.id}/icon.png")`);
       button.style.setProperty("--active_color", item.active_color);
       button.style.setProperty("--inactive_color", item.inactive_color);
       button.style.setProperty("--mixed_color", mixColors(item.active_color, item.inactive_color));
